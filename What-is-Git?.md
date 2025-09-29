@@ -11,6 +11,10 @@ Folder managed by git. A repo can be **local**(on your computer), or **remote**(
 
 # Some useful git commands
 **git init** _create a new local repo_
+
 **git clone <url>** _copy (download) an existing remote repo_
+
 **git config --global user.name "Your Name" ** _set your name_
+
 **git config --global user.email "you@email.com"** _set your email_
+
