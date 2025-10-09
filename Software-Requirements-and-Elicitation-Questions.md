@@ -32,19 +32,15 @@ Functional Requirements:
 
 Elicitation Questions
 
-* Who is eligible to join? Invite‑only, open signup, or community‑sponsored?
-* How are moderators selected and rotated? What powers must be auditable?
-* Which service categories are prohibited or require extra review?
-* Are partial hours allowed (e.g., 15‑minute granularity)? Any weekly caps? 
-* Should gifting of hours be allowed? If yes, should there be daily/weekly limits?
-* In what cases can admins reverse confirmed ledger entries (fraud, coercion)?
-* What is the default location precision (exact vs neighborhood vs city)?
-* What identity checks (if any) are acceptable (zero‑knowledge proof, invite trust, community vouch)?
+* Who is eligible to join? Invite‑only, open signup, or community‑sponsored? 
+* Which service categories are prohibited or require extra review? nothing
+* Are partial hours allowed (e.g., 15‑minute granularity)? Any weekly caps? no
+* Should gifting of hours be allowed? If yes, should there be daily/weekly limits? no
+* What is the default location precision (exact vs neighborhood vs city)? neighbourhoods are ok
+* What identity checks (if any) are acceptable (zero‑knowledge proof, invite trust, community vouch)? 
 * What content should auto‑trigger review (e.g., minors + in‑person meets)?
-* Who curates the initial tag taxonomy and synonyms? Are tags localized per language?
 * Should users create free‑form tags, or select from curated sets only?
-* Do we need accessibility tags (wheelchair access, sign language) at MVP?
+* Do we need accessibility tags (wheelchair access, sign language)?
 * What forum categories launch with the product? Are DMs allowed without a match?
 * Is anonymity allowed in forums? If so, under what constraints?
 * Which languages must the application be at launch?
-* What are the minimum viable metrics for the admin dashboard?
