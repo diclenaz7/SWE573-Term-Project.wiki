@@ -1,5 +1,3 @@
-# Django Framework
-
 **Django** is a high-level Python web framework designed to encourage rapid development and clean, maintainable code. It provides a comprehensive set of tools and features that allow developers to build robust, scalable web applications without reinventing foundational components.
 
 ## Overview
