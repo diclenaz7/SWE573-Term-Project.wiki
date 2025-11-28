@@ -55,7 +55,7 @@ Docker setup, Cloud Run deployment, environment variables, and CI/CD notes.
 User flow diagrams, page-by-page storyboards, and wireframes.
 
 ### **8. Milestone Report**
-Weekly progress, challenges, and deliverables.
+Milestone progress reflections.
 
 ### **9. Additional Research**
 Git, Wikidata, and other course-related technical topics.
