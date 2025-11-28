@@ -4,7 +4,7 @@
 - [Home](Home)
 
 ## Research
-- [Software Requirements](Software-Requirements-and-Elicitation)
+- [Software Requirements](wiki#1-software-requirements--elicitation)
 - [Django Framework Research](Django-Framework-Research)
 - [PostgreSQL Research](PostgreSQL-Research)
 - [What is Git?](What-is-Git)
