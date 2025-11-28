@@ -7,8 +7,8 @@
 - [Software Requirements](Software-Requirements-and-Elicitation-Questions)
 - [Django Framework Research](Django-Framework-Research)
 - [PostgreSQL Research](PostgreSQL-Research)
-- [What is Git?](What-is-Git)
-- [What is Wikidata?](What-is-Wikidata)
+- [What is Git?](What-is-Git%3F)
+- [What is Wikidata?](What-is-Wikidata%3F)
 
 ## Design
 - [Tech Stack & Architecture](Tech-Stack-&-Architecture-Plan)
