@@ -1,95 +1,101 @@
-## Models Overview
+## Overview
+
+The Hive enables users to:
+- **Offer** services or help to the community
+- Request **needs**
+- **Express interest** in offers or needs
+- **Handshake** when both parties agree to proceed
+- **Message** each other throughout the process
+
+## Models
 
 ### UserProfile
-Extends Django's built-in User model with additional community-specific information:
-- Bio, location, coordinates for map display
-- Phone number and verification status
-- Automatically created when a User is created
+Extends Django's built-in `User` model with community-specific information.
 
-### Tag
-Semantic tags for categorizing offers and needs:
-- Examples: "gardening", "tutoring", "repairs", "childcare"
-- Used for search and filtering
+**Fields:**
+- `user` (OneToOne): Links to Django User
+- `bio` (TextField): User biography (max 500 chars)
+- `location` (CharField): General location description
+- `latitude` / `longitude` (DecimalField): Coordinates for map display
+- `phone` (CharField): Contact phone number
+- `is_verified` (Boolean): Community verification status
+- `created_at` / `updated_at` (DateTimeField): Timestamps
 
-### Offer
-Services or help that users are offering:
-- Title, description, location (with coordinates)
-- Status: active, fulfilled, paused, expired
-- Tags for categorization
-- Expiration date support
-- Reciprocal exchange indicator
-
-### Need
-Services or help that users are requesting:
-- Similar structure to Offer
-- Status: open, in_progress, fulfilled, closed
-- Urgency flag
-- Expiration date support
-
-### OfferInterest
-Represents a user's interest in an offer:
-- Users can express interest in offers created by others
-- Status: pending, accepted, declined, withdrawn
-- Includes message from interested user
-- Prevents duplicate interests (one per user per offer)
-
-### NeedInterest
-Represents a user's interest in helping with a need:
-- Users can express interest in fulfilling needs created by others
-- Status: pending, accepted, declined, withdrawn
-- Includes message from interested user
-- Prevents duplicate interests (one per user per need)
-
-### Message
-Messages between users:
-- Can be associated with an OfferInterest or NeedInterest
-- Can also be standalone messages between users
-- Read/unread status
-- Timestamps
-
-## Database Setup
-
-After creating/modifying models, run migrations:
-
-```bash
-# Create migration files
-python manage.py makemigrations core
-
-# Apply migrations to database
-python manage.py migrate
-```
-
-## Usage Examples
-
-### Creating a User Profile
-
+**Usage:**
 ```python
 from django.contrib.auth.models import User
 from core.models import UserProfile
 
-# Create user
-user = User.objects.create_user('john', 'john@example.com', 'password')
-
-# Profile is automatically created, or create manually:
+user = User.objects.get(username='alice')
+profile = user.profile  # Access via related_name
+# Or create manually
 profile = UserProfile.objects.create(
     user=user,
-    bio="Community gardener and tutor",
+    bio="Community gardener",
     location="San Francisco, CA",
     latitude=37.7749,
     longitude=-122.4194
 )
 ```
 
-### Creating an Offer
+---
 
+### Tag
+Semantic tags for categorizing offers and needs.
+
+**Fields:**
+- `name` (CharField): Tag name (unique, max 50 chars)
+- `slug` (SlugField): URL-friendly version (unique)
+- `description` (TextField): Optional description
+- `created_at` (DateTimeField): Creation timestamp
+
+**Usage:**
+```python
+from core.models import Tag
+
+# Create tags
+gardening_tag = Tag.objects.create(
+    name="Gardening",
+    slug="gardening",
+    description="Garden maintenance, planting, weeding"
+)
+
+# Get or create
+tag, created = Tag.objects.get_or_create(
+    name="Tutoring",
+    slug="tutoring"
+)
+```
+
+---
+
+### Offer
+Services or help that users are offering to the community.
+
+**Fields:**
+- `user` (ForeignKey): Creator of the offer
+- `title` (CharField): Offer title (min 5 chars)
+- `description` (TextField): Detailed description (min 20 chars)
+- `tags` (ManyToMany): Associated tags
+- `location` (CharField): Location description
+- `latitude` / `longitude` (DecimalField): Coordinates
+- `status` (CharField): `active`, `fulfilled`, `paused`, `expired`
+- `expires_at` (DateTimeField): Optional expiration date
+- `is_reciprocal` (Boolean): Open to receiving help in return
+- `contact_preference` (CharField): `message`, `email`, `phone`, `any`
+- `created_at` / `updated_at` (DateTimeField): Timestamps
+
+**Methods:**
+- `is_expired()`: Check if offer has expired
+- Auto-updates status to `expired` if expiration date passed
+
+**Usage:**
 ```python
 from core.models import Offer, Tag
+from django.utils import timezone
+from datetime import timedelta
 
-# Get or create tags
-gardening_tag, _ = Tag.objects.get_or_create(name="gardening", slug="gardening")
-tutoring_tag, _ = Tag.objects.get_or_create(name="tutoring", slug="tutoring")
-
-# Create offer
+# Create an offer
 offer = Offer.objects.create(
     user=user,
     title="Free Gardening Help",
@@ -98,13 +104,42 @@ offer = Offer.objects.create(
     latitude=37.7749,
     longitude=-122.4194,
     is_reciprocal=True,
-    contact_preference='message'
+    contact_preference='message',
+    expires_at=timezone.now() + timedelta(days=30)
 )
+
+# Add tags
+gardening_tag = Tag.objects.get(name="Gardening")
 offer.tags.add(gardening_tag)
+
+# Check expiration
+if offer.is_expired():
+    print("This offer has expired")
 ```
 
-### Creating a Need
+---
 
+### Need
+Services or help that users are requesting from the community.
+
+**Fields:**
+- `user` (ForeignKey): Creator of the need
+- `title` (CharField): Need title (min 5 chars)
+- `description` (TextField): Detailed description (min 20 chars)
+- `tags` (ManyToMany): Associated tags
+- `location` (CharField): Location description
+- `latitude` / `longitude` (DecimalField): Coordinates
+- `status` (CharField): `open`, `in_progress`, `fulfilled`, `closed`
+- `expires_at` (DateTimeField): Optional expiration date
+- `is_urgent` (Boolean): Urgency flag
+- `contact_preference` (CharField): `message`, `email`, `phone`, `any`
+- `created_at` / `updated_at` (DateTimeField): Timestamps
+
+**Methods:**
+- `is_expired()`: Check if need has expired
+- Auto-updates status to `closed` if expiration date passed
+
+**Usage:**
 ```python
 from core.models import Need
 
@@ -118,134 +153,464 @@ need = Need.objects.create(
     is_urgent=False,
     contact_preference='email'
 )
-need.tags.add(tutoring_tag)
 ```
 
-### Expressing Interest in an Offer
+---
 
+### OfferInterest
+Represents a user's interest in an offer created by someone else.
+
+**Fields:**
+- `offer` (ForeignKey): The offer of interest
+- `user` (ForeignKey): User expressing interest
+- `status` (CharField): `pending`, `accepted`, `declined`, `withdrawn`
+- `message` (TextField): Optional message expressing interest
+- `created_at` / `updated_at` (DateTimeField): Timestamps
+
+**Constraints:**
+- Unique together: `(offer, user)` - prevents duplicate interests
+
+**Usage:**
 ```python
 from core.models import OfferInterest
 
-# User expresses interest in someone else's offer
+# User expresses interest
 interest = OfferInterest.objects.create(
     offer=offer,
     user=interested_user,
-    message="Hi! I'm interested in your gardening help. Can we connect?",
+    message="I'd love some help with my garden! Can we connect?",
     status='pending'
 )
+
+# Offer creator accepts
+interest.status = 'accepted'
+interest.save()
 ```
 
-### Expressing Interest in a Need
+---
 
+### NeedInterest
+Represents a user's interest in helping with a need created by someone else.
+
+**Fields:**
+- `need` (ForeignKey): The need of interest
+- `user` (ForeignKey): User offering to help
+- `status` (CharField): `pending`, `accepted`, `declined`, `withdrawn`
+- `message` (TextField): Optional message expressing interest
+- `created_at` / `updated_at` (DateTimeField): Timestamps
+
+**Constraints:**
+- Unique together: `(need, user)` - prevents duplicate interests
+
+**Usage:**
 ```python
 from core.models import NeedInterest
 
-# User expresses interest in helping with someone else's need
+# User offers to help
 interest = NeedInterest.objects.create(
     need=need,
     user=helping_user,
     message="I can help with math tutoring! I have experience teaching algebra.",
     status='pending'
 )
+
+# Need creator accepts
+interest.status = 'accepted'
+interest.save()
 ```
 
-### Accepting/Declining Interest
+---
+
+### Handshake
+Represents a finalized agreement between two users after an interest has been accepted and both parties agree to proceed.
+
+**Fields:**
+- `offer_interest` (OneToOne): The offer interest (if applicable)
+- `need_interest` (OneToOne): The need interest (if applicable)
+- `user1` (ForeignKey): First user (offer/need creator)
+- `user2` (ForeignKey): Second user (interested/helping user)
+- `status` (CharField): `active`, `in_progress`, `completed`, `cancelled`
+- `started_at` (DateTimeField): When exchange actually started
+- `completed_at` (DateTimeField): When exchange was completed
+- `notes` (TextField): Additional notes
+- `created_at` / `updated_at` (DateTimeField): Timestamps
+
+**Validation:**
+- Must have exactly one of `offer_interest` or `need_interest` (not both, not neither)
+
+**Methods:**
+- `get_offer()`: Returns associated offer if applicable
+- `get_need()`: Returns associated need if applicable
+- `get_other_user(user)`: Gets the other user in the handshake
+
+**Usage:**
+```python
+from core.models import Handshake
+from django.utils import timezone
+
+# After an OfferInterest is accepted and both parties agree
+offer_interest = OfferInterest.objects.get(id=interest_id)
+offer_interest.status = 'accepted'
+offer_interest.save()
+
+# Create handshake
+handshake = Handshake.objects.create(
+    offer_interest=offer_interest,
+    user1=offer_interest.offer.user,  # Offer creator
+    user2=offer_interest.user,  # Interested user
+    status='active'
+)
+
+# Mark as in progress
+handshake.status = 'in_progress'
+handshake.started_at = timezone.now()
+handshake.save()
+
+# When completed
+handshake.status = 'completed'
+handshake.completed_at = timezone.now()
+handshake.save()
+
+# Helper methods
+offer = handshake.get_offer()
+other_user = handshake.get_other_user(current_user)
+```
+
+---
+
+### Message
+Messages between users regarding offers, needs, or general communication.
+
+**Fields:**
+- `offer_interest` (ForeignKey): Optional - message in context of offer interest
+- `need_interest` (ForeignKey): Optional - message in context of need interest
+- `handshake` (ForeignKey): Optional - message within active handshake
+- `sender` (ForeignKey): User sending the message
+- `recipient` (ForeignKey): User receiving the message
+- `content` (TextField): Message content (min 1 char)
+- `is_read` (Boolean): Read status
+- `created_at` (DateTimeField): Creation timestamp
+
+**Usage:**
+```python
+from core.models import Message
+
+# Message in context of an interest
+message = Message.objects.create(
+    offer_interest=offer_interest,
+    sender=user1,
+    recipient=user2,
+    content="Hi! I'm interested in your offer. Can we discuss details?",
+    is_read=False
+)
+
+# Message within a handshake
+message = Message.objects.create(
+    handshake=handshake,
+    sender=user1,
+    recipient=user2,
+    content="Let's meet this Saturday at 2pm?",
+    is_read=False
+)
+
+# Standalone message
+message = Message.objects.create(
+    sender=user1,
+    recipient=user2,
+    content="Thanks for your help!",
+    is_read=False
+)
+```
+
+---
+
+## Workflow Examples
+
+### Complete Offer Workflow
 
 ```python
-# Offer creator accepts an interest
-interest = OfferInterest.objects.get(id=interest_id)
+from django.contrib.auth.models import User
+from core.models import Offer, OfferInterest, Handshake, Message
+from django.utils import timezone
+
+# 1. User creates an offer
+alice = User.objects.get(username='alice')
+offer = Offer.objects.create(
+    user=alice,
+    title="Free Gardening Help",
+    description="I can help with planting and weeding.",
+    location="San Francisco, CA",
+    latitude=37.7749,
+    longitude=-122.4194
+)
+
+# 2. Another user expresses interest
+bob = User.objects.get(username='bob')
+interest = OfferInterest.objects.create(
+    offer=offer,
+    user=bob,
+    message="I'd love some help!",
+    status='pending'
+)
+
+# 3. Users message each other
+Message.objects.create(
+    offer_interest=interest,
+    sender=bob,
+    recipient=alice,
+    content="When are you available?"
+)
+
+Message.objects.create(
+    offer_interest=interest,
+    sender=alice,
+    recipient=bob,
+    content="I'm free this weekend!"
+)
+
+# 4. Alice accepts the interest
 interest.status = 'accepted'
 interest.save()
 
-# Or decline
-interest.status = 'declined'
-interest.save()
+# 5. Both agree to proceed - create handshake
+handshake = Handshake.objects.create(
+    offer_interest=interest,
+    user1=alice,  # Offer creator
+    user2=bob,    # Interested user
+    status='active'
+)
+
+# 6. Exchange happens
+handshake.status = 'in_progress'
+handshake.started_at = timezone.now()
+handshake.save()
+
+# 7. Exchange completed
+handshake.status = 'completed'
+handshake.completed_at = timezone.now()
+handshake.save()
+
+# 8. Mark offer as fulfilled
+offer.status = 'fulfilled'
+offer.save()
 ```
 
-### Querying Offers and Needs
+### Complete Need Workflow
 
 ```python
-# Get all active offers
-active_offers = Offer.objects.filter(status='active')
+# 1. User creates a need
+need = Need.objects.create(
+    user=alice,
+    title="Need Math Tutoring",
+    description="Looking for algebra help for my teenager.",
+    location="San Francisco, CA",
+    is_urgent=False
+)
 
-# Get offers near a location (within ~10km)
-from django.db.models import Q
-from django.contrib.gis.geos import Point
-from django.contrib.gis.measure import D
+# 2. Another user offers to help
+interest = NeedInterest.objects.create(
+    need=need,
+    user=bob,
+    message="I can help! I'm a math teacher.",
+    status='pending'
+)
 
-target_lat = 37.7749
-target_lon = -122.4194
-# Note: For distance queries, you'd typically use PostGIS extension
-# This is a simplified example
+# 3. Users message and agree
+# ... messaging happens ...
 
-# Get offers with specific tags
-gardening_offers = Offer.objects.filter(tags__name='gardening', status='active')
+# 4. Alice accepts
+interest.status = 'accepted'
+interest.save()
 
-# Get urgent needs
-urgent_needs = Need.objects.filter(is_urgent=True, status='open')
+# 5. Create handshake
+handshake = Handshake.objects.create(
+    need_interest=interest,
+    user1=alice,  # Need creator
+    user2=bob,    # Helping user
+    status='active'
+)
+
+# 6. Complete the exchange
+handshake.status = 'completed'
+handshake.completed_at = timezone.now()
+handshake.save()
+
+need.status = 'fulfilled'
+need.save()
 ```
 
-## Admin Interface
+---
 
-All models are registered in the Django admin. Access at `/admin/` after creating a superuser:
+## Querying Examples
 
+### Get Active Offers
+```python
+active_offers = Offer.objects.filter(status='active')
+```
+
+### Get Offers with Specific Tags
+```python
+gardening_offers = Offer.objects.filter(
+    tags__name='Gardening',
+    status='active'
+).distinct()
+```
+
+### Get Urgent Needs
+```python
+urgent_needs = Need.objects.filter(
+    is_urgent=True,
+    status='open'
+)
+```
+
+### Get Pending Interests for User's Offers
+```python
+my_offers = Offer.objects.filter(user=current_user)
+pending_interests = OfferInterest.objects.filter(
+    offer__in=my_offers,
+    status='pending'
+)
+```
+
+### Get User's Active Handshakes
+```python
+active_handshakes = Handshake.objects.filter(
+    models.Q(user1=current_user) | models.Q(user2=current_user),
+    status__in=['active', 'in_progress']
+)
+```
+
+### Get Unread Messages
+```python
+unread_messages = Message.objects.filter(
+    recipient=current_user,
+    is_read=False
+).order_by('-created_at')
+```
+
+### Get Messages in a Handshake
+```python
+handshake_messages = Message.objects.filter(
+    handshake=handshake
+).order_by('created_at')
+```
+
+---
+
+## Database Setup
+
+### Create Migrations
+```bash
+python manage.py makemigrations core
+```
+
+### Apply Migrations
+```bash
+python manage.py migrate
+```
+
+### Create Superuser (for admin access)
 ```bash
 python manage.py createsuperuser
 ```
 
-## Model Relationships
+---
+
+## Admin Interface
+
+All models are registered in the Django admin interface. Access at `/admin/` after creating a superuser.
+
+**Admin Features:**
+- User profiles inline with User admin
+- Filterable and searchable lists for all models
+- Date hierarchies for time-based filtering
+- Read-only timestamp fields
+
+---
+
+## Model Relationships Diagram
 
 ```
 User (Django built-in)
-  └── UserProfile (OneToOne)
-  └── Offer (ForeignKey - creator)
-  └── Need (ForeignKey - creator)
-  └── OfferInterest (ForeignKey - user expressing interest)
-  └── NeedInterest (ForeignKey - user expressing interest)
-  └── Message (ForeignKey - sender/recipient)
+  ├── UserProfile (OneToOne)
+  ├── Offer (ForeignKey - creator)
+  ├── Need (ForeignKey - creator)
+  ├── OfferInterest (ForeignKey - user expressing interest)
+  ├── NeedInterest (ForeignKey - user expressing interest)
+  ├── Handshake (ForeignKey - user1 or user2)
+  ├── Message (ForeignKey - sender or recipient)
 
 Tag
-  └── Offer (ManyToMany)
+  ├── Offer (ManyToMany)
   └── Need (ManyToMany)
 
 Offer
-  └── OfferInterest (ForeignKey - users interested in this offer)
+  ├── OfferInterest (ForeignKey)
+  └── Tag (ManyToMany)
 
 Need
-  └── NeedInterest (ForeignKey - users interested in helping with this need)
+  ├── NeedInterest (ForeignKey)
+  └── Tag (ManyToMany)
 
 OfferInterest
-  └── Message (ForeignKey - optional)
+  ├── Handshake (OneToOne)
+  └── Message (ForeignKey)
 
 NeedInterest
-  └── Message (ForeignKey - optional)
+  ├── Handshake (OneToOne)
+  └── Message (ForeignKey)
+
+Handshake
+  ├── OfferInterest (OneToOne) OR NeedInterest (OneToOne)
+  ├── User1 (ForeignKey)
+  ├── User2 (ForeignKey)
+  └── Message (ForeignKey)
+
+Message
+  ├── OfferInterest (ForeignKey, optional)
+  ├── NeedInterest (ForeignKey, optional)
+  ├── Handshake (ForeignKey, optional)
+  ├── Sender (ForeignKey)
+  └── Recipient (ForeignKey)
 ```
 
-## Querying Interests
+---
 
-```python
-# Get all interests for a specific offer
-offer_interests = OfferInterest.objects.filter(offer=offer, status='pending')
+## Status Workflows
 
-# Get all offers a user is interested in
-user_offer_interests = OfferInterest.objects.filter(user=user)
-
-# Get all needs a user has expressed interest in helping with
-user_need_interests = NeedInterest.objects.filter(user=user)
-
-# Get all pending interests for offers created by a user
-my_offers = Offer.objects.filter(user=user)
-pending_interests = OfferInterest.objects.filter(offer__in=my_offers, status='pending')
-
-# Get all pending interests for needs created by a user
-my_needs = Need.objects.filter(user=user)
-pending_help = NeedInterest.objects.filter(need__in=my_needs, status='pending')
+### Offer Status Flow
+```
+active → fulfilled
+active → paused → active
+active → expired (automatic)
 ```
 
-## Next Steps
+### Need Status Flow
+```
+open → in_progress → fulfilled
+open → closed (automatic if expired)
+```
 
-1. Create API views/serializers for these models
-2. Add search functionality (full-text search, location-based)
-3. Implement notification system for interests (when someone expresses interest)
-4. Add image upload support for offers/needs
-5. Create rating/review system for completed exchanges
+### Interest Status Flow
+```
+pending → accepted → (handshake created)
+pending → declined
+pending → withdrawn
+```
+
+### Handshake Status Flow
+```
+active → in_progress → completed
+active → cancelled
+in_progress → completed
+```
+
+## Notes
+
+- All models use `timezone.now()` for datetime fields (timezone-aware)
+- Expiration is automatically handled in `save()` methods
+- Unique constraints prevent duplicate interests
+- Handshake validation ensures data integrity
+- All foreign keys use `CASCADE` deletion for data consistency
+
