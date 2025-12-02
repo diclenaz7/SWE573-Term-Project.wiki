@@ -17,15 +17,15 @@ The purpose of this wiki is to provide:
 
 **Project Title:** The Hive – Community Support & Reciprocity Platform  
 **Course:** SWE 573 – Software Development Practice  
-**Instructor:** *[Instructor Name]*  
 **Developer:** Dicle Naz Özdemir  
-**Semester:** Fall 2025 (Sabancı University / Boğaziçi University MS SWE)
+**Instructor:** Suzan Üsküdarlı
+
 
 **The Hive** is a web application designed to strengthen community bonds by enabling individuals to:
-- Offer services or assistance  
-- Request help from others  
-- Communicate and coordinate within their community  
-- Build trust through reciprocity  
+- Offer services or assistance
+- Request help from others
+- Communicate and coordinate within their community
+- Build trust through reciprocity
 
 ---
 
@@ -49,7 +49,7 @@ Covers database selection, relational modeling, and PostgreSQL strengths.
 Endpoints, request/response formats, authentication, and integration notes.
 
 ### **6. Development & Deployment Procedures**
-Docker setup, Cloud Run deployment, environment variables, and CI/CD notes.
+Docker setup, Cloud Run deployment, environment variables.
 
 ### **7. Storyboard**
 User flow diagrams, page-by-page storyboards, and wireframes.
@@ -59,13 +59,3 @@ Milestone progress reflections.
 
 ### **9. Additional Research**
 Git, Wikidata, and other course-related technical topics.
-
----
-
-
-## 📬 Contact
-
-If you need clarification or wish to review the project:
-- **Email:** diclenaz1108@gmail.com  
-
----
