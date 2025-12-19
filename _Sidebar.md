@@ -14,6 +14,7 @@
 - [Tech Stack & Architecture](Tech-Stack-&-Architecture-Plan)
 - [Storyboard](Storyboard)
 - [Transactions System](Transactions-Documentation)
+- [User Manual](User-Manual)
 
 ## Development
 - [API Documentation](API-Documentation)
