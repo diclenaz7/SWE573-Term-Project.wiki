@@ -91,12 +91,12 @@ The Hive enables users to:
 
 ### 3.5 Handshake Workflow
 
-**FR-15** Users shall be able to send a handshake request from the post chat. ✅ 
-**FR-16** The recipient shall be able to accept the request. ✅ 
-**FR-17** Only one active handshake may exist per chat. ✅ 
-**FR-18** Accepted handshakes shall transition to an “Accepted” state. ✅ 
-**FR-19** Both users shall be able to confirm completion. ❌ 
-**FR-20** Completion shall require confirmation from both parties. ❌ 
+**FR-15** Users shall be able to send a handshake request from the post chat. ✅  
+**FR-16** The recipient shall be able to accept the request. ✅  
+**FR-17** Only one active handshake may exist per chat. ✅  
+**FR-18** Accepted handshakes shall transition to an “Accepted” state. ✅  
+**FR-19** Both users shall be able to confirm completion. ❌  
+**FR-20** Completion shall require confirmation from both parties. ❌  
 
 **Handshake States**
 - None
