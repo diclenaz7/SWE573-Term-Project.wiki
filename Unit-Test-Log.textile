@@ -1,0 +1,273 @@
+python manage.py test --verbosity=3
+Found 72 test(s).
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: channels, corsheaders, messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, core, sessions
+Running pre-migrate handlers for application admin
+Running pre-migrate handlers for application auth
+Running pre-migrate handlers for application contenttypes
+Running pre-migrate handlers for application sessions
+Running pre-migrate handlers for application core
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK (0.002s)
+  Applying auth.0001_initial... OK (0.004s)
+  Applying admin.0001_initial... OK (0.002s)
+  Applying admin.0002_logentry_remove_auto_add... OK (0.002s)
+  Applying admin.0003_logentry_add_action_flag_choices... OK (0.002s)
+  Applying contenttypes.0002_remove_content_type_name... OK (0.005s)
+  Applying auth.0002_alter_permission_name_max_length... OK (0.002s)
+  Applying auth.0003_alter_user_email_max_length... OK (0.002s)
+  Applying auth.0004_alter_user_username_opts... OK (0.002s)
+  Applying auth.0005_alter_user_last_login_null... OK (0.003s)
+  Applying auth.0006_require_contenttypes_0002... OK (0.000s)
+  Applying auth.0007_alter_validators_add_error_messages... OK (0.002s)
+  Applying auth.0008_alter_user_username_max_length... OK (0.003s)
+  Applying auth.0009_alter_user_last_name_max_length... OK (0.002s)
+  Applying auth.0010_alter_group_name_max_length... OK (0.002s)
+  Applying auth.0011_update_proxy_permissions... OK (0.001s)
+  Applying auth.0012_alter_user_first_name_max_length... OK (0.002s)
+  Applying core.0001_initial... OK (0.082s)
+  Applying core.0002_remove_need_core_need_is_urge_a8e067_idx_and_more... OK (0.030s)
+  Applying core.0003_need_image... OK (0.004s)
+  Applying core.0004_userprofile_profile_image_userprofile_rank_and_more... OK (0.025s)
+  Applying core.0005_remove_is_verified... OK (0.005s)
+  Applying core.0006_handshake_honey_amount_need_duration_honeybalance... OK (0.015s)
+  Applying core.0007_alter_handshake_honey_amount_and_more... OK (0.015s)
+  Applying sessions.0001_initial... OK (0.001s)
+Running post-migrate handlers for application admin
+Adding content type 'admin | logentry'
+Adding permission 'Permission object (1)'
+Adding permission 'Permission object (2)'
+Adding permission 'Permission object (3)'
+Adding permission 'Permission object (4)'
+Running post-migrate handlers for application auth
+Adding content type 'auth | permission'
+Adding content type 'auth | group'
+Adding content type 'auth | user'
+Adding permission 'Permission object (5)'
+Adding permission 'Permission object (6)'
+Adding permission 'Permission object (7)'
+Adding permission 'Permission object (8)'
+Adding permission 'Permission object (9)'
+Adding permission 'Permission object (10)'
+Adding permission 'Permission object (11)'
+Adding permission 'Permission object (12)'
+Adding permission 'Permission object (13)'
+Adding permission 'Permission object (14)'
+Adding permission 'Permission object (15)'
+Adding permission 'Permission object (16)'
+Running post-migrate handlers for application contenttypes
+Adding content type 'contenttypes | contenttype'
+Adding permission 'Permission object (17)'
+Adding permission 'Permission object (18)'
+Adding permission 'Permission object (19)'
+Adding permission 'Permission object (20)'
+Running post-migrate handlers for application sessions
+Adding content type 'sessions | session'
+Adding permission 'Permission object (21)'
+Adding permission 'Permission object (22)'
+Adding permission 'Permission object (23)'
+Adding permission 'Permission object (24)'
+Running post-migrate handlers for application core
+Adding content type 'core | tag'
+Adding content type 'core | need'
+Adding content type 'core | needinterest'
+Adding content type 'core | handshake'
+Adding content type 'core | offer'
+Adding content type 'core | offerinterest'
+Adding content type 'core | message'
+Adding content type 'core | userprofile'
+Adding content type 'core | honeybalance'
+Adding permission 'Permission object (25)'
+Adding permission 'Permission object (26)'
+Adding permission 'Permission object (27)'
+Adding permission 'Permission object (28)'
+Adding permission 'Permission object (29)'
+Adding permission 'Permission object (30)'
+Adding permission 'Permission object (31)'
+Adding permission 'Permission object (32)'
+Adding permission 'Permission object (33)'
+Adding permission 'Permission object (34)'
+Adding permission 'Permission object (35)'
+Adding permission 'Permission object (36)'
+Adding permission 'Permission object (37)'
+Adding permission 'Permission object (38)'
+Adding permission 'Permission object (39)'
+Adding permission 'Permission object (40)'
+Adding permission 'Permission object (41)'
+Adding permission 'Permission object (42)'
+Adding permission 'Permission object (43)'
+Adding permission 'Permission object (44)'
+Adding permission 'Permission object (45)'
+Adding permission 'Permission object (46)'
+Adding permission 'Permission object (47)'
+Adding permission 'Permission object (48)'
+Adding permission 'Permission object (49)'
+Adding permission 'Permission object (50)'
+Adding permission 'Permission object (51)'
+Adding permission 'Permission object (52)'
+Adding permission 'Permission object (53)'
+Adding permission 'Permission object (54)'
+Adding permission 'Permission object (55)'
+Adding permission 'Permission object (56)'
+Adding permission 'Permission object (57)'
+Adding permission 'Permission object (58)'
+Adding permission 'Permission object (59)'
+Adding permission 'Permission object (60)'
+System check identified no issues (0 silenced).
+test_api_login_invalid_credentials (appsite.tests.test_views.AuthenticationAPITest.test_api_login_invalid_credentials)
+Test login with invalid credentials. ... ok
+test_api_login_invalid_json (appsite.tests.test_views.AuthenticationAPITest.test_api_login_invalid_json)
+Test login with invalid JSON. ... ok
+test_api_login_missing_fields (appsite.tests.test_views.AuthenticationAPITest.test_api_login_missing_fields)
+Test login with missing fields. ... ok
+test_api_login_success (appsite.tests.test_views.AuthenticationAPITest.test_api_login_success)
+Test successful login. ... ok
+test_api_logout (appsite.tests.test_views.AuthenticationAPITest.test_api_logout)
+Test logout. ... ok
+test_api_register_duplicate_username (appsite.tests.test_views.AuthenticationAPITest.test_api_register_duplicate_username)
+Test registration with duplicate username. ... ok
+test_api_register_password_mismatch (appsite.tests.test_views.AuthenticationAPITest.test_api_register_password_mismatch)
+Test registration with password mismatch. ... ok
+test_api_register_success (appsite.tests.test_views.AuthenticationAPITest.test_api_register_success)
+Test successful registration. ... ok
+test_api_user_authenticated (appsite.tests.test_views.AuthenticationAPITest.test_api_user_authenticated)
+Test getting current user when authenticated. ... ok
+test_api_user_unauthenticated (appsite.tests.test_views.AuthenticationAPITest.test_api_user_unauthenticated)
+Test getting current user when not authenticated. ... ok
+test_hello_api (appsite.tests.test_views.HelloAPITest.test_hello_api)
+Test hello API endpoint. ... ok
+test_api_need_detail_get (appsite.tests.test_views.NeedsAPITest.test_api_need_detail_get)
+Test getting a single need detail. ... ok
+test_api_need_detail_not_found (appsite.tests.test_views.NeedsAPITest.test_api_need_detail_not_found)
+Test getting a non-existent need. ... ok
+test_api_need_detail_partial_update (appsite.tests.test_views.NeedsAPITest.test_api_need_detail_partial_update)
+Test partial update of a need using PATCH. ... ok
+test_api_need_detail_update_success (appsite.tests.test_views.NeedsAPITest.test_api_need_detail_update_success)
+Test updating a need successfully. ... ok
+test_api_need_detail_update_unauthenticated (appsite.tests.test_views.NeedsAPITest.test_api_need_detail_update_unauthenticated)
+Test updating a need without authentication. ... ok
+test_api_need_detail_update_unauthorized (appsite.tests.test_views.NeedsAPITest.test_api_need_detail_update_unauthorized)
+Test updating a need that belongs to another user. ... ok
+test_api_needs_create_success (appsite.tests.test_views.NeedsAPITest.test_api_needs_create_success)
+Test creating a need successfully. ... ok
+test_api_needs_create_unauthenticated (appsite.tests.test_views.NeedsAPITest.test_api_needs_create_unauthenticated)
+Test creating a need without authentication. ... ok
+test_api_needs_create_validation_errors (appsite.tests.test_views.NeedsAPITest.test_api_needs_create_validation_errors)
+Test creating a need with validation errors. ... ok
+test_api_needs_create_with_tags (appsite.tests.test_views.NeedsAPITest.test_api_needs_create_with_tags)
+Test creating a need with tags. ... ok
+test_api_needs_list_filter_by_status (appsite.tests.test_views.NeedsAPITest.test_api_needs_list_filter_by_status)
+Test filtering needs by status. ... ok
+test_api_needs_list_get (appsite.tests.test_views.NeedsAPITest.test_api_needs_list_get)
+Test getting list of needs. ... ok
+test_api_offer_detail_get (appsite.tests.test_views.OffersAPITest.test_api_offer_detail_get)
+Test getting a single offer detail. ... ok
+test_api_offer_detail_not_found (appsite.tests.test_views.OffersAPITest.test_api_offer_detail_not_found)
+Test getting a non-existent offer. ... ok
+test_api_offer_detail_partial_update (appsite.tests.test_views.OffersAPITest.test_api_offer_detail_partial_update)
+Test partial update of an offer using PATCH. ... ok
+test_api_offer_detail_update_success (appsite.tests.test_views.OffersAPITest.test_api_offer_detail_update_success)
+Test updating an offer successfully. ... ok
+test_api_offer_detail_update_unauthenticated (appsite.tests.test_views.OffersAPITest.test_api_offer_detail_update_unauthenticated)
+Test updating an offer without authentication. ... ok
+test_api_offer_detail_update_unauthorized (appsite.tests.test_views.OffersAPITest.test_api_offer_detail_update_unauthorized)
+Test updating an offer that belongs to another user. ... ok
+test_api_offers_create_success (appsite.tests.test_views.OffersAPITest.test_api_offers_create_success)
+Test creating an offer successfully. ... offer New Offer Title by testuser
+ok
+test_api_offers_create_unauthenticated (appsite.tests.test_views.OffersAPITest.test_api_offers_create_unauthenticated)
+Test creating an offer without authentication. ... ok
+test_api_offers_create_validation_errors (appsite.tests.test_views.OffersAPITest.test_api_offers_create_validation_errors)
+Test creating an offer with validation errors. ... ok
+test_api_offers_create_with_tags (appsite.tests.test_views.OffersAPITest.test_api_offers_create_with_tags)
+Test creating an offer with tags. ... offer Tagged Offer Title by testuser
+ok
+test_api_offers_list_filter_by_status (appsite.tests.test_views.OffersAPITest.test_api_offers_list_filter_by_status)
+Test filtering offers by status. ... ok
+test_api_offers_list_get (appsite.tests.test_views.OffersAPITest.test_api_offers_list_get)
+Test getting list of offers. ... ok
+test_handshake_from_need_interest (core.tests.test_models.HandshakeModelTest.test_handshake_from_need_interest)
+Test creating a handshake from a need interest. ... ok
+test_handshake_from_offer_interest (core.tests.test_models.HandshakeModelTest.test_handshake_from_offer_interest)
+Test creating a handshake from an offer interest. ... ok
+test_handshake_get_need (core.tests.test_models.HandshakeModelTest.test_handshake_get_need)
+Test getting the associated need from a handshake. ... ok
+test_handshake_get_offer (core.tests.test_models.HandshakeModelTest.test_handshake_get_offer)
+Test getting the associated offer from a handshake. ... ok
+test_handshake_get_other_user (core.tests.test_models.HandshakeModelTest.test_handshake_get_other_user)
+Test getting the other user in a handshake. ... ok
+test_handshake_str (core.tests.test_models.HandshakeModelTest.test_handshake_str)
+Test Handshake string representation. ... ok
+test_handshake_validation_both_interests (core.tests.test_models.HandshakeModelTest.test_handshake_validation_both_interests)
+Test that handshake cannot have both offer_interest and need_interest. ... ok
+test_handshake_validation_no_interest (core.tests.test_models.HandshakeModelTest.test_handshake_validation_no_interest)
+Test that handshake must have either offer_interest or need_interest. ... ok
+test_message_creation (core.tests.test_models.MessageModelTest.test_message_creation)
+Test creating a message. ... ok
+test_message_min_length_validation (core.tests.test_models.MessageModelTest.test_message_min_length_validation)
+Test that message content has minimum length requirement. ... ok
+test_message_str (core.tests.test_models.MessageModelTest.test_message_str)
+Test Message string representation. ... ok
+test_message_with_offer_interest (core.tests.test_models.MessageModelTest.test_message_with_offer_interest)
+Test creating a message associated with an offer interest. ... ok
+test_need_interest_creation (core.tests.test_models.NeedInterestModelTest.test_need_interest_creation)
+Test creating a need interest. ... ok
+test_need_interest_str (core.tests.test_models.NeedInterestModelTest.test_need_interest_str)
+Test NeedInterest string representation. ... ok
+test_need_interest_unique_together (core.tests.test_models.NeedInterestModelTest.test_need_interest_unique_together)
+Test that a user can only express interest once per need. ... ok
+test_need_auto_close_on_save (core.tests.test_models.NeedModelTest.test_need_auto_close_on_save)
+Test that need status is automatically updated to closed on save when expired. ... ok
+test_need_creation (core.tests.test_models.NeedModelTest.test_need_creation)
+Test creating a need. ... ok
+test_need_is_expired (core.tests.test_models.NeedModelTest.test_need_is_expired)
+Test need expiration check. ... ok
+test_need_min_length_validation (core.tests.test_models.NeedModelTest.test_need_min_length_validation)
+Test that need title and description have minimum length requirements. ... ok
+test_need_status_choices (core.tests.test_models.NeedModelTest.test_need_status_choices)
+Test need status choices. ... ok
+test_need_str (core.tests.test_models.NeedModelTest.test_need_str)
+Test Need string representation. ... ok
+test_offer_interest_creation (core.tests.test_models.OfferInterestModelTest.test_offer_interest_creation)
+Test creating an offer interest. ... ok
+test_offer_interest_status_choices (core.tests.test_models.OfferInterestModelTest.test_offer_interest_status_choices)
+Test offer interest status choices. ... ok
+test_offer_interest_str (core.tests.test_models.OfferInterestModelTest.test_offer_interest_str)
+Test OfferInterest string representation. ... ok
+test_offer_interest_unique_together (core.tests.test_models.OfferInterestModelTest.test_offer_interest_unique_together)
+Test that a user can only express interest once per offer. ... ok
+test_offer_auto_expire_on_save (core.tests.test_models.OfferModelTest.test_offer_auto_expire_on_save)
+Test that offer status is automatically updated to expired on save. ... ok
+test_offer_creation (core.tests.test_models.OfferModelTest.test_offer_creation)
+Test creating an offer. ... ok
+test_offer_is_expired (core.tests.test_models.OfferModelTest.test_offer_is_expired)
+Test offer expiration check. ... ok
+test_offer_min_length_validation (core.tests.test_models.OfferModelTest.test_offer_min_length_validation)
+Test that offer title and description have minimum length requirements. ... ok
+test_offer_status_choices (core.tests.test_models.OfferModelTest.test_offer_status_choices)
+Test offer status choices. ... ok
+test_offer_str (core.tests.test_models.OfferModelTest.test_offer_str)
+Test Offer string representation. ... ok
+test_tag_creation (core.tests.test_models.TagModelTest.test_tag_creation)
+Test creating a tag. ... ok
+test_tag_str (core.tests.test_models.TagModelTest.test_tag_str)
+Test Tag string representation. ... ok
+test_tag_unique_name (core.tests.test_models.TagModelTest.test_tag_unique_name)
+Test that tag names must be unique. ... ok
+test_user_profile_creation (core.tests.test_models.UserProfileModelTest.test_user_profile_creation)
+Test creating a user profile. ... ok
+test_user_profile_one_to_one_relationship (core.tests.test_models.UserProfileModelTest.test_user_profile_one_to_one_relationship)
+Test that UserProfile has one-to-one relationship with User. ... ok
+test_user_profile_str (core.tests.test_models.UserProfileModelTest.test_user_profile_str)
+Test UserProfile string representation. ... ok
+
+----------------------------------------------------------------------
+Ran 72 tests in 9.338s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
