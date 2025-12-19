@@ -52,31 +52,31 @@ The Hive enables users to:
 
 ### 3.1 Authentication and User Session
 
-**FR-1** Users shall be able to register with required credentials.  ✅. 
-**FR-2** Users shall be able to log in and log out.  ✅. 
-**FR-3** The system shall provide an authenticated user endpoint (`GET /api/auth/user/`). ✅. 
-**FR-4** Expired sessions shall be handled gracefully on the frontend. ✅. 
+**FR-1** Users shall be able to register with required credentials.  ✅  
+**FR-2** Users shall be able to log in and log out.  ✅  
+**FR-3** The system shall provide an authenticated user endpoint (`GET /api/auth/user/`). ✅  
+**FR-4** Expired sessions shall be handled gracefully on the frontend. ✅  
 
 ---
 
 ### 3.2 Profiles
 
-**FR-5** Each user shall have a profile containing: ✅
+**FR-5** Each user shall have a profile containing: ✅ 
 - Username 
 - Optional bio and avatar
 - Rank Badge
 - Honey balances (total and usable)
 
-**FR-6** Users shall be able to view other users’ profiles. ✅
+**FR-6** Users shall be able to view other users’ profiles. ✅ 
 
 ---
 
 ### 3.3 Offer and Need Posts
 
-**FR-7** Users shall be able to create an Offer with title, description, duration (hours), tags, and location. ✅
-**FR-8** Users shall be able to create a Need with the with title, description, duration (hours), tags, and location. ✅
-**FR-9** Users shall be able to browse and filter posts. ✅
-**FR-10** Each post shall have a detail page displaying descriptions, owner info, duration, and a message button. ✅
+**FR-7** Users shall be able to create an Offer with title, description, duration (hours), tags, and location. ✅  
+**FR-8** Users shall be able to create a Need with the with title, description, duration (hours), tags, and location. ✅  
+**FR-9** Users shall be able to browse and filter posts. ✅  
+**FR-10** Each post shall have a detail page displaying descriptions, owner info, duration, and a message button. ✅  
 
 ---
 
