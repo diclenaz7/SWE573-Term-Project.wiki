@@ -114,8 +114,8 @@ The Hive enables users to:
 - Total Honey
 - Usable Honey
 
-**FR-23** Honey shall be provisioned upon handshake acceptance.  ✅ 
-**FR-24** Transactions shall finalize only after both confirmations. ❌ 
+**FR-23** Honey shall be provisioned upon handshake acceptance.  ✅  
+**FR-24** Transactions shall finalize only after both confirmations. ❌  
 
 #### Honey Transfer Logic
 Let **D = post duration (hours)**.
