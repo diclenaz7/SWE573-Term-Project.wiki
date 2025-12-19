@@ -52,7 +52,7 @@ The Hive enables users to:
 
 ### 3.1 Authentication and User Session
 
-**FR-1** Users shall be able to register with required credentials.  ✅  
+**FR-1** Users shall be able to register with required credentials.  ✅   
 **FR-2** Users shall be able to log in and log out.  ✅  
 **FR-3** The system shall provide an authenticated user endpoint (`GET /api/auth/user/`). ✅  
 **FR-4** Expired sessions shall be handled gracefully on the frontend. ✅  
@@ -82,21 +82,21 @@ The Hive enables users to:
 
 ### 3.4 Post-Specific Chat
 
-**FR-11** Each chat shall be associated with exactly one Offer or Need. ✅
-**FR-12** Clicking the message button shall open a chat with the post owner. ✅
-**FR-13** Sending a message shall indicate interest in the post. ✅
-**FR-14** Only one chat thread may exist per post and user pair. ✅
-
+**FR-11** Each chat shall be associated with exactly one Offer or Need. ✅  
+**FR-12** Clicking the message button shall open a chat with the post owner. ✅  
+**FR-13** Sending a message shall indicate interest in the post. ✅  
+**FR-14** Only one chat thread may exist per post and user pair. ✅  
+ 
 ---
 
 ### 3.5 Handshake Workflow
 
-**FR-15** Users shall be able to send a handshake request from the post chat. ✅
-**FR-16** The recipient shall be able to accept the request. ✅
-**FR-17** Only one active handshake may exist per chat. ✅
-**FR-18** Accepted handshakes shall transition to an “Accepted” state. ✅
-**FR-19** Both users shall be able to confirm completion. ❌
-**FR-20** Completion shall require confirmation from both parties. ❌
+**FR-15** Users shall be able to send a handshake request from the post chat. ✅ 
+**FR-16** The recipient shall be able to accept the request. ✅ 
+**FR-17** Only one active handshake may exist per chat. ✅ 
+**FR-18** Accepted handshakes shall transition to an “Accepted” state. ✅ 
+**FR-19** Both users shall be able to confirm completion. ❌ 
+**FR-20** Completion shall require confirmation from both parties. ❌ 
 
 **Handshake States**
 - None
@@ -109,13 +109,13 @@ The Hive enables users to:
 
 ### 3.6 Honey (Hours) System
 
-**FR-21** New users shall start with **3 Honey**. ✅
-**FR-22** The system shall track: ✅
+**FR-21** New users shall start with **3 Honey**. ✅ 
+**FR-22** The system shall track: ✅ 
 - Total Honey
 - Usable Honey
 
-**FR-23** Honey shall be provisioned upon handshake acceptance.  ✅
-**FR-24** Transactions shall finalize only after both confirmations. ❌
+**FR-23** Honey shall be provisioned upon handshake acceptance.  ✅ 
+**FR-24** Transactions shall finalize only after both confirmations. ❌ 
 
 #### Honey Transfer Logic
 Let **D = post duration (hours)**.
@@ -128,37 +128,37 @@ Let **D = post duration (hours)**.
 - Need owner spends D Honey
 - Responder gains D Honey
 
-**FR-25** The spender must have sufficient usable Honey. ✅
-**FR-26** Insufficient Honey shall block handshake acceptance. ✅
+**FR-25** The spender must have sufficient usable Honey. ✅  
+**FR-26** Insufficient Honey shall block handshake acceptance. ✅  
 
 #### Provisioning Rules
-**FR-27** Provisioned Honey shall be reserved from usable balance. ✅
-**FR-28** Declined or canceled handshakes shall release provisioned Honey. ✅
-**FR-29** Completion shall finalize the transfer and clear provisions. ❌
-**FR-30** All transfers shall be recorded in an immutable ledger. ❌
+**FR-27** Provisioned Honey shall be reserved from usable balance. ✅  
+**FR-28** Declined or canceled handshakes shall release provisioned Honey. ✅  
+**FR-29** Completion shall finalize the transfer and clear provisions. ❌  
+**FR-30** All transfers shall be recorded in an immutable ledger. ❌  
 
 ---
 
 ### 3.7 Ratings and Reviews
 
-**FR-31** Users shall be able to rate each other after completion. ❌
-**FR-32** Ratings shall not be allowed before completion. ❌
-**FR-33** Profiles shall display aggregated ratings. ❌
-**FR-34** Multiple ratings per handshake shall be prevented. ❌
+**FR-31** Users shall be able to rate each other after completion. ❌  
+**FR-32** Ratings shall not be allowed before completion. ❌  
+**FR-33** Profiles shall display aggregated ratings. ❌  
+**FR-34** Multiple ratings per handshake shall be prevented. ❌  
 
 ---
 
 ### 3.8 Map View
 
-**FR-35** Posts shall be displayed on a map based on location.  ✅
-**FR-36** Map pins shall link to post detail pages.  ✅
-**FR-37** Users shall be able to filter map results. ✅
+**FR-35** Posts shall be displayed on a map based on location.  ✅  
+**FR-36** Map pins shall link to post detail pages.  ✅  
+**FR-37** Users shall be able to filter map results. ✅  
 
 ---
 
 ### 3.9 FAQ Page
 
-**FR-38** The system shall include a static FAQ page explaining: ❌
+**FR-38** The system shall include a static FAQ page explaining: ❌  
 - Platform purpose
 - Offers and Needs
 - Chat and Handshake flow
@@ -168,29 +168,29 @@ Let **D = post duration (hours)**.
 
 ### 3.10 Admin Panel
 
-**FR-39** Admins shall be able to view users, posts, and transactions.  ✅
-**FR-40** Admins shall be able to deactivate users or posts. ✅
+**FR-39** Admins shall be able to view users, posts, and transactions.  ✅  
+**FR-40** Admins shall be able to deactivate users or posts. ✅  
 
 ---
 
 ## 5. Non-Functional Requirements
 
 ### Security
-**NFR-1** Authenticated endpoints shall require authorization.  ✅
-**NFR-2** Users may access only their own chats and handshakes.  ✅
-**NFR-3** Honey transactions shall be atomic. ✅
+**NFR-1** Authenticated endpoints shall require authorization.  ✅  
+**NFR-2** Users may access only their own chats and handshakes.  ✅  
+**NFR-3** Honey transactions shall be atomic. ✅  
 
 ### Reliability
-**NFR-4** Provisioning and completion shall be idempotent.  ✅
-**NFR-5** Race conditions shall be prevented in handshake flow. ✅
+**NFR-4** Provisioning and completion shall be idempotent.  ✅  
+**NFR-5** Race conditions shall be prevented in handshake flow. ✅  
 
 ### Maintainability
-**NFR-6** Unit tests shall cover handshake and Honey logic.  ✅
-**NFR-7** CI pipelines shall validate builds before deployment. ✅
+**NFR-6** Unit tests shall cover handshake and Honey logic.  ✅  
+**NFR-7** CI pipelines shall validate builds before deployment. ✅  
 
 ### Usability
-**NFR-8** Chat UI shall always display post context. ✅
-**NFR-9** Honey balances shall be clearly visible. ✅
+**NFR-8** Chat UI shall always display post context. ✅  
+**NFR-9** Honey balances shall be clearly visible. ✅  
 
 ---
 
