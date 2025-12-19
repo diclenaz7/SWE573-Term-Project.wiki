@@ -22,6 +22,7 @@
 
 ## Process
 - [Milestone Report](Milestone-Report)
+- [Final Deliverables](Final-Deliverables)
 
 ##Tests
 - [UAT Plan and Results](UAT-Plan-&-Results)
