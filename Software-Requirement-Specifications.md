@@ -12,12 +12,12 @@ The Hive enables users to:
 - Open a **dedicated chat** tied to one Offer/Need post ✅
 - Send messages to show interest ✅
 - Initiate a **Handshake** (request + accept) for that post ✅
-- Complete a **Handshake** 🟨
-- Track and settle **Honey** (time credits) transactions with **provisioned balance** 🟨
+- Complete a **Handshake** ❌
+- Track and settle **Honey** (time credits) transactions with **provisioned balance** ❌
 - Leave ratings and reviews after completion ❌
 - Use a map view to discover posts ✅
 - View a static FAQ page ❌
-- Use an admin panel for basic moderation and management 🟨
+- Use an admin panel for basic moderation and management ✅
 
 ---
 
