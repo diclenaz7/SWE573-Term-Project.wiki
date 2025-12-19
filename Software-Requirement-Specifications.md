@@ -52,10 +52,10 @@ The Hive enables users to:
 
 ### 3.1 Authentication and User Session
 
-**FR-1** Users shall be able to register with required credentials.  ✅
-**FR-2** Users shall be able to log in and log out.  ✅
-**FR-3** The system shall provide an authenticated user endpoint (`GET /api/auth/user/`). ✅
-**FR-4** Expired sessions shall be handled gracefully on the frontend. ✅
+**FR-1** Users shall be able to register with required credentials.  ✅. 
+**FR-2** Users shall be able to log in and log out.  ✅. 
+**FR-3** The system shall provide an authenticated user endpoint (`GET /api/auth/user/`). ✅. 
+**FR-4** Expired sessions shall be handled gracefully on the frontend. ✅. 
 
 ---
 
