@@ -1,32 +1,5 @@
 # The Hive – Complete User Manual
 
-**Version 1.0**  
-_A Community-Powered Time Exchange Platform_
-
----
-
-## Table of Contents
-
-1. [Introduction](#introduction)  
-2. [Getting Started](#getting-started)  
-3. [Understanding The Hive](#understanding-the-hive)  
-4. [Account Management](#account-management)  
-5. [Creating Offers](#creating-offers)  
-6. [Creating Needs](#creating-needs)  
-7. [Browsing & Searching](#browsing--searching)  
-8. [Expressing Interest](#expressing-interest)  
-9. [Messaging](#messaging)  
-10. [Handshakes](#handshakes)  
-11. [Honey System](#honey-system)  
-12. [Profile & Reputation](#profile--reputation)  
-13. [Map View](#map-view)  
-14. [People Directory](#people-directory)  
-15. [Notifications](#notifications)  
-16. [Best Practices](#best-practices)  
-17. [Glossary](#glossary)
-
----
-
 ## Introduction
 
 ### What is The Hive?
